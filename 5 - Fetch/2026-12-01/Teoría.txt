@@ -1,0 +1,51 @@
+Protocolo de comunicación basado en FETCH:
+	Es una forma que tienen 2 computadoras de comunicarse entre sí utilizando
+	un sistema de query-respuesta ("pregunta"-respuesta)
+
+	Este sistema se basa en el cliente enviando una query ("pregunta") al servidor
+	y esperando a que éste le devuelva una respuesta.
+
+	La respuesta puede ser información en HTML (una página web) o en
+	JSON (objeto de Js)
+
+	Una vez que el servidor envía la respuesta al cliente, la comunicación se corta.
+
+	Cliente -> Servidor (Query)
+	Cliente <- Servidor (Respuesta)
+	Fin de comunicación
+
+Hay 4 formas de realizar queries con FETCH. Cada una tiene su propio caso de uso.
+	1-	GET
+	2-	POST
+	3-	PUT
+	4-	DELETE
+
+	GET:
+	Es un query de "sólo lectura". El cliente no le envía información al servidor en el
+	query, y el servidor devuelve datos para leer. No hay ninguna modificación en ninguna
+	base de datos.
+
+	Navegar por internet con un browser (chrome, Firefox, etc) es hacer peticiones de tipo
+	GET a varios URLS.
+
+	POST:
+	Es un query de carga de información ("subir algo")
+	El cliente le envía información al servidor al momento de hacer el query con la intención
+	de que el servidor almacene la información enviada en alguna base de datos.
+
+	Ejemplos pueden incluir subir una foto a una red social, hacer comentario, compra, etc.
+
+	PUT:
+	Es un query de modificación de información ("editar")
+	El cliente le envía información al servidor al momento de hacer el query con la intención
+	de que el servidor utilice esa información para modificar algún dato almacenado en su
+	base de datos.
+
+	Por ejemplo un PUT podría tener la información necesaria para poder modificar un comentario
+	en internet. Esta info podría ser un objeto como { idComentario, comentarioNuevo }
+
+	DELETE:
+	Es un query para eliminar información.
+	El cliente le envía información al servidor al momento de hacer el query con la intención
+	de que el servidor utilice esa información para eliminar algún dato almacenado en su 
+	base de datos.
