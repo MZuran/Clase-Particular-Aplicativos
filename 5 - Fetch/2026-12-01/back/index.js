@@ -61,6 +61,8 @@ io.use((socket, next) => {
 // A PARTIR DE ESTE PUNTO GENERAREMOS NUESTRO CÓDIGO (PARA RECIBIR PETICIONES, MANEJO DB, ETC.)
 // A PARTIR DE ESTE PUNTO GENERAREMOS NUESTRO CÓDIGO (PARA RECIBIR PETICIONES, MANEJO DB, ETC.)
 
+// ******************************************** TEMA FETCH ********************************************
+
 const listaComentarios = [
 	{
 		id: 0,
@@ -83,7 +85,7 @@ app.get('/comentarios', (req, res) => {
 })
 
 // Endpoint para subir un comentario
-// Tipo POST
+// Tipo POST a la ruta /comentarios
 // Body esperado: { usuario, comentario }
 
 app.post('/comentarios', (req, res) => {
@@ -158,3 +160,71 @@ app.put('/comentarios', (req, res) => {
 		res.send({ error: false, mensaje: "Comentario modificado con éxito" })
 	}
 })
+
+// ******************************************** TEMA SOCKETS ********************************************
+/*
+	De la misma forma que los profes crearon el useSocket.js para el front con el objetivo de simplificar
+	la creación de sockets, también crearn un "Evento maestro" de sockets dentro del cual podemos suscribir
+	al backend a eventos menores.
+
+	También crearon 2 suscripciones a eventos para manejar desconecciones y rooms
+
+	socket				-	Simboliza UNA conexión cliente-servidor en particular
+	io					-	Simboliza TODAS las conexiones clientes-servidor en algún momento
+	io.to(roomId)		-	Simboliza TODAS las conexiones clientes-servidor dentro de una room
+							en particular en algún momento
+
+	Siempre los eventos recibidos por el servidor son activados por un socket en particular
+	Sin embargo, el servidor puede manejar las emisiones de eventos según socket, io o rooms
+
+	Para usar las rooms, utilizamos el evento definido por los profes llamado join_room
+	El socket que activa este evento con un roomId, es transportado a esa room
+
+	Para hablarle a una room en particular, usamos io.to(roomId)
+*/
+
+const historialMensajes = []
+
+// Evento maestro
+io.on("connection", (socket) => {
+
+	console.log("Cliente conectado:", socket.id);
+
+	socket.on("mensajeTeoría", () => {
+
+		socket.emit("eventoHola")				//	Emite el eventoHola SÓLAMENTE al socket que emitió mensaje
+		io.emit("eventoHola")					//	Emite el eventoHola a TODOS los sockets
+		io.to("cajaVerde").emit("eventoHola")	//	Emite el eventoHola a TODOS los sockets en la caja verde
+
+	})
+
+	// Body esperado: { nombreUsuario, mensaje }
+	socket.on("mensajeAlBack", (body) => {
+		const nombreUsuario = body.nombreUsuario
+		const mensaje = body.mensaje
+
+		console.log("Mensaje recibido", {nombreUsuario, mensaje})
+
+		historialMensajes.push({ nombreUsuario: nombreUsuario, mensaje: mensaje, id: historialMensajes.length })
+
+		io.emit("mensajeGrupal", { historial: historialMensajes })
+	})
+
+	// Evento creado por profesores
+	// Body esperado: { roomId }
+	socket.on("join_room", ({ roomId }) => {
+		socket.join(roomId);
+		socket.roomId = roomId;
+		console.log(`Cliente ${socket.id} unido a sala ${roomId}`);
+
+		if (!mensajes[roomId]) mensajes[roomId] = [];
+
+		socket.emit("joined_OK_room", mensajes[roomId]);
+	});
+
+	// Evento creado por profesores
+	socket.on("disconnect", () => {
+		console.log("Cliente desconectado:", socket.id);
+	});
+
+});

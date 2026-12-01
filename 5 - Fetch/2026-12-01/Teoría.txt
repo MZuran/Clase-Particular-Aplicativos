@@ -10,7 +10,7 @@ Protocolo de comunicación basado en FETCH:
 
 	Una vez que el servidor envía la respuesta al cliente, la comunicación se corta.
 
-	Cliente -> Servidor (Query)
+	Cliente -> Servidor (Query / Request)
 	Cliente <- Servidor (Respuesta)
 	Fin de comunicación
 
@@ -49,3 +49,62 @@ Hay 4 formas de realizar queries con FETCH. Cada una tiene su propio caso de uso
 	El cliente le envía información al servidor al momento de hacer el query con la intención
 	de que el servidor utilice esa información para eliminar algún dato almacenado en su 
 	base de datos.
+
+Plantilla del Backend:
+	Antes del comentario grande, las líneas de código escritas por los profesores crean
+	la base de un backend funcional para que nosotros podamos modificarlo.
+
+	Entre las cosas que crean los profesores, se encuentra el objeto 
+	app	
+
+El objeto app:
+	Decimos que el objeto app es "el cerebero" de nuestro backend.
+	Cada vez que queramos modificar algo del backend, tenemos que pasar por el objeto
+	app y sus métodos - (sus funciones)
+	
+	Los métodos relevantes para hacer FETCH son 4:
+
+	1-	app.get()
+	2-	app.post()
+	3-	app.put()
+	4-	app.delete()
+
+	Estos cuatro métodos son funcionalmente iguales y su única diferencia es el "tipo" de
+	endpoint que generan.
+	
+	¿Qué parámetros reciben estas funciones?
+		1)	Una ruta (endpoint) en formato de string
+		2)	Un callback que recibe req, res
+				(req, res) => {}
+
+	¿Qué hace el callback?
+		Cada vez que se recibe un request del tipo correspondiente al endpoint determinado
+		Se ejecuta el callback que definimos.
+
+		req y res son dos objetos que simbolizan el pedido (request) y 
+		la respuesta (response)
+
+		Cada uno de estos objetos tiene métodos y claves útiles al momento de definir
+		nuestro callback.
+
+	Métodos y claves útiles:
+
+		-	res.send( objeto )
+		Este método marca la información que viaja hacia el cliente.
+		Obligatoriamente siempre tiene que existir dentro de todos los endpoints
+
+		-	req.body
+		El body es simplemente un objeto de Js que envía el cliente hacia el servidor.
+
+		-	req.query
+		Son los query params que existen en el url de la petición
+
+	¿Qué devuelven estas funciones?
+		El return de estas funciones no es relevante.
+		Podemos tratarlo como si no devolviesen nada.
+
+Search Params -	Query Params (Request)
+
+http://localhost:4000/comentarios?nombre=matias
+http://localhost:4000/comentarios?nombre=matias&id=10
+

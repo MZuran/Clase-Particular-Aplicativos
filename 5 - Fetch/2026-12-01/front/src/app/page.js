@@ -29,6 +29,9 @@ export default function Home() {
 
   const [listaComentarios, setListaComentarios] = useState([])
 
+  const [nombreUsuario, setNombreUsuario] = useState("")
+  const [comentario, setComentario] = useState("")
+
   // Este useEffect debe "descargar" la información una sóla vez
   useEffect(
     () => {
@@ -67,6 +70,42 @@ export default function Home() {
       }
       <hr />
       <h3>Escribir comentarios</h3>
+
+      <input
+        type="text"
+        placeholder="Ingrese su Nombre"
+        onChange={(e) => { setNombreUsuario(e.target.value) }}
+      ></input>
+      <input
+        type="text"
+        placeholder="Ingrese su Comentario"
+        onChange={(e) => { setComentario(e.target.value) }}
+      ></input>
+      <button
+        onClick={() => {
+
+          // El fetch de tipo POST
+          const body = { usuario: nombreUsuario, comentario: comentario }; 
+          // Este es el objeto que enviamos dentro del body.
+
+          fetch('http://localhost:4000/comentarios', {
+            method: 'POST', //  Cambiar por PUT, o DELETE si es necesario
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          })
+
+            .then(response => response.json())
+            .then(data => {
+
+              console.log(data)
+              // Acá adentro hacemos lo que querramos con lo que nos llega del POST
+              // Se puede por ejemplo usar el setter de una variable de estado
+
+            });
+
+        }}
+      >Enviar</button>
+
     </div>
   );
 }
