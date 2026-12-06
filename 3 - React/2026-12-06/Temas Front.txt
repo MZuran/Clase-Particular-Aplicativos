@@ -1,0 +1,19 @@
+Temas Frontend:
+1)	Crear un proyecto de react
+
+2)	Crear componentes comunes y Componentes página
+		<Dni/> 			-	Común
+		localhost3000/login	-	Página
+		
+		usar array.map() en react
+
+3)	Hooks
+		useState
+		useEffect
+		useRouter
+		useSearchParams
+
+4)	conditional rendering
+5)	Inputs
+6)	Fetch
+7)	Sockets

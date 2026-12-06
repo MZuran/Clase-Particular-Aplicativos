@@ -1,0 +1,12 @@
+node -v				-	Nos dice la version instalada de node
+npx create-next-app@latest	-	Crea un proyecto de react (Necesitamos tener NODE instalado)
+
+npm install			-	Instala los paquetes de node (crea node_modules)
+npm i				-	Instala los paquetes de node (crea node_modules)
+
+npm install socket.io-client	-	Instala el paquete de sockets EN EL FRONT (hay que correrlo una vez)
+npm install socket.io		-	Instala el paquete de sockets EN EL BACK (hay que correrlo una vez)
+
+npm run nombreScript		-	Corre un script según lo que diga el archivo package.json
+	npm run dev		-	Abre la aplicación de front
+	npm run start		-	Abre la aplicación de back

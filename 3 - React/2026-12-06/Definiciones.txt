@@ -1,0 +1,194 @@
+Variable	-	Es un espacio en memoria en donde se almacena un dato.
+	let	-	Son variables que se pueden reescribir.
+	const	-	Son variables constantes. No cambian.
+
+Dato		-	Es una unidad de información. (M.E Quiere decir mínima expresión)
+	number		M.E Un número de una cifra
+	string		M.E "", '', ``
+	booleano	M.E true, false
+	function	M.E () => {}
+	objeto		M.E {}
+	array		M.E []
+
+Funcion		-	Es un tipo de dato que se puede EJECUTAR. 
+			Para ejecutar una función, le concatenamos paréntesis y parámetros
+			suma(1,1) // Devuelve 2
+
+Objeto		-	Es una colección de datos que utiliza el sistema clave:valor
+			const persona = { nombre:"Matias", edad:23, etc }
+			Para leer los valores de forma individual, concatenamos .clave
+			persona.nombre // Devuelve "Matias"
+
+Array		-	Es una colección de datos que utiliza el sistema de indexado
+			const comida = [ "arroz", "empanadas", "manzana" ]
+			Para leer los valores de forma individual, concatenamos [posicion]
+			Recordar que la primera posición es el 0
+			comida[0] // Devuelve "arroz"
+
+			Internamente, decimos que todos los tipos de datos en Js son "parecidos al objeto"
+			Gracias a eso, todos los arrays tienen varias claves útiles:
+			
+				array.length	//	Nos dice la cantidad de elementos del array
+				array.map()	//	Transforma un array en otro array
+				array.push()
+				array.pop()
+				etc
+
+React		-	React es una biblioteca (o colección) de paquetes de node que nos da nuevas herramientas
+			para crear proyectos de frontEnd
+
+			Entre las cosas que nos brinda react, tenemos 2 tipos de datos nuevos:
+
+			<html/>
+			<html></html>
+
+			<Componente/>
+			<Componente></Componente>
+
+<html/>		-	Son las etiquetas de HTML que forman una página web
+
+<Componente/>	-	Es una "etiqueta personalizada" de html que definimos nosotros en react.
+			Puede combinar varias etiquetas normales de html, componentes y funcionalidad de Js
+
+			A nivel código, los componentes son FUNCIONES que cumplen un número de características
+
+			1) Debe utilizar PascalCase 
+			   (es una forma de nombrar variables en la que cada palabra lleva mayúscula)
+
+			2) Debe exportarse
+			   export default	-	Poner antes de la función
+
+			   Exportar un dato quiere decir darle acceso a los otros archivos para que lo usen.
+				Si el archivo 1 exporta el dato x, entonces lo puede usar el archivo 2
+
+			3) La función que conforma el componente SIEMPRE debe tener un return con HTML
+			   Generalmente, este html va a ser un <div></div>
+
+			4) Recibir datos.
+			   Las funciones reciben datos en forma de parámetros
+			   const sumar = (x,y) => { return x+y }
+			   
+			   Los componentes reciben datos de forma distinta.
+			   Decimos que los datos recibidos por los componentes se llaman PROPS y se reciben
+			   dentro de un objeto
+
+                           export default function Dni( { nombre, apellido } ) {...}
+
+			   Para utilizar estos datos al momento de mostrar el DNI, hacemos
+
+			   <Dni nombre={"Matias"} apellido={"Zuran"} ></Dni>
+
+Componentes Comúnes	-	Son los componentes que utilizan las páginas
+				Se guardan en src/compontents/
+
+Componentes Página	-	Son los componentes que SON las páginas
+				Se guardan en src/app/(ruta)/page.js
+
+				La página Home, se guarda en el root
+				src/app/page.js
+
+array.map()		-	Es un método (una función) que nos permite crear una copia "transformada" de un
+				array. Este método recibe un callback (una función) que va a utilizar para
+				transformar todos los elementos del array.
+
+				const arrayOriginal = [1,2,3]
+				function duplicar(x) { return 2*x }
+
+				const arrayDuplicado = arrayOriginal.map(duplicar)
+				arrayDuplicado == [2,4,6]
+
+				------------------------------------------------------------
+				Podemos imaginar que el mapeo hace lo siguiente:
+				1)	[1,2,3]
+				2)	[duplicar(1),duplicar(2),duplicar(3)]
+				3)	[2,4,6]
+				------------------------------------------------------------
+
+				En react, el uso más común del mapeo es para transformar una lista de objetos
+				a una lista de componentes.
+
+				const listaPersonas = [ {...},{...},{...},{...} ]
+				Necesitamos transformar esta lista de objetos a
+	
+				[<Dni/>,<Dni/>,<Dni/>,<Dni/>]
+
+Hooks			-	Son funciones especiales que vienen dentro de paquetes de node (como los de react)
+				que nos dan acceso a nuevas herramientas o características del navegador.
+
+				Siempre que utilicemos algún hook, debemos poner el string "use client" arriba de
+				todo el documento
+
+Estado			-	Es el conjunto de variables en un determinado momento de un programa.
+				Lo podemos pensar como la "memoria interna".
+
+Evento y Efecto		-	El evento es una acción que nosotros podemos detectar.
+				Efecto una función que sucede en consecuencia a la detección de un evento.
+	
+				Por ejemplo, alguien presiona el timbre (evento) y hace sonar el timbre (efecto)
+
+				Las etiquetas HTML vienen con una serie de props que nos permiten utilizar los 
+				eventos y efectos.
+
+Hook useState		-	Es el hook que nos permite utilizar el estado (la memoria interna)
+
+				La necesidad de usar useState es que react es un framework que se está constantemente
+				re-renderizando (re-dibujando, re-cargando, etc) lo que hace que las variables de Js
+				comunes no tengan continuidad entre recargas.
+
+				Si nosotros queremos que el componente "recuerde" las variables, necesitamos useState
+
+				El hook useState se debe importar desde "react"
+
+				useState es un hook que crea un nuevo tipo de variable llamado "variable de estado"
+				su sintaxis (se puede encontrar también en localhost /hooks/useState) es
+
+				const [nombre, nombreSetter] = useState(valorInicial)
+
+				Recordar que las variables de estado NO pueden usar el operador de asignación =
+				Todo lo que iría después del = en su lugar lo ponemos dentro del setter
+
+				nombre = "matias" 	//	No sirve
+				setNombre("matias")	//	Sirve
+
+				contador = contador+1	//	No sirve
+				setContador(contador+1)	//	Sirve
+
+				Cada vez que cualquier variable de estado cambia su valor, se re-renderiza
+				(o recarga) TODO EL COMPONENTE.
+
+				Page()
+				Page()
+				Page()
+
+				Esto puede crear riesgos de seguridad con el "código suelto"
+				Tenemos que tener cuidado con las líneas de código sueltas.
+				Si queremos que algo ocurra ÚNA SÓLA VEZ, debemos usar el hook useEffect
+
+hook useEffect		-	Mirar definición de evento y efecto.
+				Si queremos "usar efectos" según un evento que no esté definido en los props de los
+				html, debemos usar el hook useEffect.
+
+				El hook useEffect es un hook que nos permite definir nuestros propios eventos y
+				efectos.
+				
+				El hook useEffect se debe importar desde "react"
+
+				La sintaxis del useEffect es:
+
+				useEffect( () => {}, [] )
+				La función flecha se va a llamar el efecto
+				El array se va a llamar array de dependencias
+
+				Las dependencias son un array que contiene 0 o más variables de estado
+				El efecto es una función que se va a ejecutar cuando se cumpla una de las siguientes
+				condiciones:
+	
+					1)	Que el componente carga por primera vez (ignorando re-renderizados)
+					2)	Que el valor de alguna dependencia cambie
+
+				SIEMPRE QUE QUERRAMOS QUE ALGO SÓLAMENTE SUCEDA 1 VEZ, USAMOS USEEFFECT
+				SIEMPRE QUE QUERRAMOS VIGILAR EL VALOR DE UNA VARIABLE, USAMOS USEEFFECT
+
+=			-	Operador Asignación
+==			-	Operador Comparación
+===			-	Operador Comparación Estricta
